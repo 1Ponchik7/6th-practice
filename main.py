@@ -1,7 +1,7 @@
 import numpy as np
 
 def input_dimensions(state):
-    """Ввод размера массива"""
+    """ввод размера массива"""
     try:
         rows = int(input("Введите кол-во строк массива:")).strip()
         cols = int(input("Введите кол-во столбцов массива:")).strip()
@@ -17,7 +17,7 @@ def input_dimensions(state):
 
 
 def create_manually(rows, cols):
-    """Ручной ввод"""
+    """ручной ввод"""
     arr = np.zeros((rows, cols), dtype = int)
     print(f"\nЗаполнение массива {rows} на {cols} вручную:")
     for i in range(rows):
@@ -38,7 +38,7 @@ def create_auto(rows, cols):
 
 
 def create_array_menu(state):
-    """Меню создания массива"""
+    """меню создания массива"""
     if state["rows"] <= 0 or state["cols"] <= 0:
         print("Перед заполнением задайте размеры массива")
         return
@@ -64,7 +64,7 @@ def create_array_menu(state):
         
 
 def view_array(state):
-    """Просмотр массива"""
+    """просмотр массива"""
     if state["array"] is None:
         print("Перед просмотром создайте массив")
     else:
@@ -115,3 +115,10 @@ def task_four(arr):
     print(arr)
 
 
+def task_five(arr):
+    """5 задание: сумма положительных элементов в строках без 0 внутри"""
+    arr_no_zeros = [row for row in arr if not np.any(row == 0)]
+    summ = sum(int(np.sum(row[row > 0])) for row in arr_no_zeros)
+    print(f"Cумма положительных элементов в строках без 0 внутри: {summ}")
+
+    
