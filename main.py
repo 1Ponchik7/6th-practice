@@ -70,3 +70,15 @@ def view_array(state):
     else:
         print("\nТекущий массив:")
         print(state["array"])
+
+
+def task_one(arr):
+    """1 задание: вывод индексов отрицательных элементов"""
+    ind = np.argwhere(arr < 0)
+    if ind.size == 0:
+        print("Отрицательные элементы отсутствуют")
+        return
+    print("Индексы отрицательных элементов:")
+    for i, j in ind:
+        print(f"Строка {i}, столбец {j} (индекс: [{i}][{j}])")
+        
