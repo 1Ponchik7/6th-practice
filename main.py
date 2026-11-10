@@ -99,3 +99,19 @@ def task_three(arr):
     rows, cols = arr.shape
     k = sum(1 for i in range(rows) for j in range(i + 1, cols) if arr[i, j] > 0)
     print(f"Количество положительных элементов массива, расположенных выше главной диагонали: {k}")
+
+
+def task_four(arr):
+    """4 задание: поменять местами первый и последний столбцы"""
+    rows, cols = arr.shape
+    if cols < 2:
+        print("Ошибка: в массиве меньше двух столбцов")
+        return
+    for i in range(rows):
+        temp = arr[i, 0]
+        arr[i, 0] = arr[i, cols -1]
+        arr[i, cols - 1] = temp
+    print("Первый и последний столбцы поменялись местами. Новый массив:")
+    print(arr)
+
+
