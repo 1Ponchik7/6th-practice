@@ -3,8 +3,8 @@ import numpy as np
 def input_dimensions(state):
     """ввод размера массива"""
     try:
-        rows = int(input("Введите кол-во строк массива:")).strip()
-        cols = int(input("Введите кол-во столбцов массива:")).strip()
+        rows = int(input("Введите кол-во строк массива: ").strip())
+        cols = int(input("Введите кол-во столбцов массива: ").strip())
         if rows <= 0 or cols <= 0:
             print("Ошибка: размеры масства должны быть положительными")
             return
@@ -34,7 +34,7 @@ def create_manually(rows, cols):
 
 def create_auto(rows, cols):
     """Автоматическое заполнение"""
-    return np.random.radnint(0, 101, size=(rows, cols))
+    return np.random.randint(0, 101, size=(rows, cols))
 
 
 def create_array_menu(state):
@@ -44,11 +44,11 @@ def create_array_menu(state):
         return
 
     while True:
-        print("\n Заполнение массива")
-        print("1) Вручную")
-        print("2) Автоматически")
-        print("3) Назад")
-        choice = int(input("Выберите действие (1-3): ")).strip()
+        print("\nЗаполнение массива")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Выберите действие (1-3): ").strip()
 
         if choice == "1":
             state["array"] = create_manually(state["rows"], state["cols"])
@@ -121,4 +121,66 @@ def task_five(arr):
     summ = sum(int(np.sum(row[row > 0])) for row in arr_no_zeros)
     print(f"Cумма положительных элементов в строках без 0 внутри: {summ}")
 
+
+def functions(state):
+    """работа с ф-циями"""
+    if state["array"] is None:
+        print("\nПеред началом работы создайте массив")
+        return
     
+    actions = {
+        "а": task_one,
+        "б": task_two,
+        "в": task_three,
+        "г": task_four,
+        "д": task_five,
+    }
+
+    while True:
+        print("\nВыполнение функций:")
+        print("а) Напечатать индексы отрицательных элементов массива")
+        print("б) Вывести на экран элементы массива, кратные 5, и их индексы")
+        print("в) Найти количество положительных элементов выше главной диагонали")
+        print("г) Поменять местами первый и последний столбец")
+        print("д) Вычислить сумму положительных элементов в строках без нулей")
+        print("н) Назад")
+        choice = input("Выберите пункт (а-д или 'н' для выхода назад): ").strip().lower()
+
+        if choice in ("н", "назад"):
+            break
+        action = actions.get(choice)
+        if action:
+            print()
+            action(state["array"])
+        else:
+            print("[Ошибка]: выберите русскую букву от 'а' до 'д' или 'н' (Назад)")
+
+
+def main():
+    """главное меню"""
+    state = {"rows": 0, "cols": 0, "array": None}
+    menu_actions = {
+    "1": lambda: input_dimensions(state),
+    "2": lambda: create_array_menu(state),
+    "3": lambda: view_array(state),
+    "4": lambda: functions(state),
+    }
+
+    while True:
+        print("\nГЛАВНОЕ МЕНЮ:")
+        print("1. Ввод размера массива")
+        print("2. Создание массива")
+        print("3. Просмотр созданного массива")
+        print("4. Выполнение функций")
+        print("5. Выход")
+        choice = input("Выберите пункт меню (1-5): ").strip()
+
+        if choice == "5":
+            print("Выход из программы")
+            break
+        action = menu_actions.get(choice)
+        if action:
+            action()
+        else:
+            print("[Ошибка]: выберите пункт от 1 до 5.")
+main()
