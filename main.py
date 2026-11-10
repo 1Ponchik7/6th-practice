@@ -14,3 +14,51 @@ def input_dimensions(state):
         print(f"Размер массива: {rows} строк на {cols} столбцов")
     except ValueError:
         print("Ошибка: введите целое число")
+
+
+def create_manually(rows, cols):
+    """Ручной ввод"""
+    arr = np.zeros((rows, cols), dtype = int)
+    print(f"\nЗаполнение массива {rows} на {cols} вручную:")
+    for i in range(rows):
+        for j in range(cols):
+            while True:
+                try:
+                    val = int(input(f"Введите элемент с индексом [{i}][{j}]:"))
+                    arr[i, j] = val
+                    break
+                except ValueError:
+                    print("Ошибка: введите целое число")
+    return arr
+
+
+def create_auto(rows, cols):
+    """Автоматическое заполнение"""
+    return np.random.radnint(0, 101, size=(rows, cols))
+
+
+def create_array_menu(state):
+    """Меню создания массива"""
+    if state["rows"] <= 0 or state["cols"] <= 0:
+        print("Перед заполнением задайте размеры массива")
+        return
+
+    while True:
+        print("\n Заполнение массива")
+        print("1) Вручную")
+        print("2) Автоматически")
+        print("3) Назад")
+        choice = int(input("Выберите действие (1-3): ")).strip()
+
+        if choice == "1":
+            state["array"] = create_manually(state["rows"], state["cols"])
+            print("Массив успешно заполнен вручную")
+            break
+        if choice == "2":
+            state["array"] = create_auto(state["rows"], state["cols"])
+            print("Массив успешно заполнен автоматически")
+            break
+        if choice == "3":
+            break
+        print("Ошибка: выберите действие от 1 до 3")
+        
