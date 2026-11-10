@@ -62,3 +62,11 @@ def create_array_menu(state):
             break
         print("Ошибка: выберите действие от 1 до 3")
         
+
+def view_array(state):
+    """Просмотр массива"""
+    if state["array"] is None:
+        print("Перед просмотром создайте массив")
+    else:
+        print("\nТекущий массив:")
+        print(state["array"])
