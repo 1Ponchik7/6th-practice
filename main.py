@@ -45,7 +45,8 @@ def create_array_menu(state):
         return
 
     while True:
-        print("\nЗаполнение массива")
+        print("-"*25)
+        print("Заполнение массива")
         print("1. Вручную")
         print("2. Автоматически")
         print("3. Назад")
@@ -69,7 +70,8 @@ def view_array(state):
     if state["array"] is None:
         print("Перед просмотром создайте массив")
     else:
-        print("\nТекущий массив:")
+        print("-"*25)
+        print("1Текущий массив:")
         print(state["array"])
 
 
@@ -77,8 +79,10 @@ def task_one(arr):
     """1 задание: вывод индексов отрицательных элементов"""
     ind = np.argwhere(arr < 0)
     if ind.size == 0:
+        print("-"*25)
         print("Отрицательные элементы отсутствуют")
         return
+    print("-" * 25)
     print("Индексы отрицательных элементов:")
     for i, j in ind:
         print(f"Строка {i}, столбец {j} (индекс: [{i}][{j}])")
@@ -88,8 +92,10 @@ def task_two(arr):
     """2 задание: вывод элементов, кратных 5, и их индексов"""
     ind = np.argwhere(arr % 5 == 0)
     if ind.size == 0:
+        print("-"*25)
         print("Элементы, кратные 5, отсутствуют")
         return
+    print("-" * 25)
     print("Элементы, кратные 5, и их индексы:")
     for i, j in ind:
         print(f"Элемент: {arr[i, j]}, индекс: [{i}][{j}]")
@@ -102,6 +108,7 @@ def task_three(arr):
     k = (sum(1 for i in range(rows)
          for j in range(i + 1, cols)
          if arr[i, j] > 0))
+    print("-" * 25)
     print(f"Количество по элементов: {k}")
 
 
@@ -109,6 +116,7 @@ def task_four(arr):
     """4 задание: поменять местами первый и последний столбцы"""
     rows, cols = arr.shape
     if cols < 2:
+        print("-"*25)
         print("Ошибка: в массиве меньше двух столбцов")
         return
     for i in range(rows):
@@ -116,6 +124,7 @@ def task_four(arr):
         arr[i, 0] = arr[i, cols - 1]
         arr[i, cols - 1] = temp
     print("Первый и последний столбцы поменялись местами. Новый массив:")
+    print("-" * 25)
     print(arr)
 
 
@@ -123,13 +132,15 @@ def task_five(arr):
     """5 задание: сумма положительных элементов в строках без 0 внутри"""
     arr_no_zeros = [row for row in arr if not np.any(row == 0)]
     summ = sum(int(np.sum(row[row > 0])) for row in arr_no_zeros)
+    print("-" * 25)
     print(f"Cумма положительных элементов в строках без 0 внутри: {summ}")
 
 
 def functions(state):
     """работа с ф-циями"""
     if state["array"] is None:
-        print("\nПеред началом работы создайте массив")
+        print("-"*25)
+        print("Перед началом работы создайте массив")
         return
     actions = {
         "а": task_one,
@@ -140,13 +151,15 @@ def functions(state):
     }
 
     while True:
-        print("\nВыполнение функций:")
+        print("-"*25)
+        print("Выполнение функций:")
         print("а) Напечатать индексы отрицательных элементов массива")
         print("б) Вывести на экран элементы массива, кратные 5, и их индексы")
-        print("в) Найти положительных элементов выше главной диагонали")
+        print("в) Найти положительных элементов выше главн4ой диагонали")
         print("г) Поменять местами первый и последний столбец")
         print("д) Вычислить сумму положительных элементов в строках без нулей")
         print("н) Назад")
+        print("-"*25)
         choice = input("Выберите пункт: ").strip().lower()
 
         if choice in ("н", "назад"):
@@ -170,12 +183,14 @@ def main():
     }
 
     while True:
-        print("\nГЛАВНОЕ МЕНЮ:")
+        print('-'*25)
+        print("ГЛАВНОЕ МЕНЮ:")
         print("1. Ввод размера массива")
         print("2. Создание массива")
         print("3. Просмотр созданного массива")
         print("4. Выполнение функций")
         print("5. Выход")
+        print("-"*25)
         choice = input("Выберите пункт меню (1-5): ").strip()
 
         if choice == "5":
