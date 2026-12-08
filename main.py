@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def input_dimensions(state):
     """ввод размера массива"""
     try:
@@ -18,7 +19,7 @@ def input_dimensions(state):
 
 def create_manually(rows, cols):
     """ручной ввод"""
-    arr = np.zeros((rows, cols), dtype = int)
+    arr = np.zeros((rows, cols), dtype=int)
     print(f"\nЗаполнение массива {rows} на {cols} вручную:")
     for i in range(rows):
         for j in range(cols):
@@ -61,7 +62,7 @@ def create_array_menu(state):
         if choice == "3":
             break
         print("Ошибка: выберите действие от 1 до 3")
-        
+
 
 def view_array(state):
     """просмотр массива"""
@@ -95,10 +96,13 @@ def task_two(arr):
 
 
 def task_three(arr):
-    """3 задание: найти кол-во положительных элементов массива, расположенных выше главной диагонали"""
+    """3 задание: найти кол-во положительных элементов массива,
+     расположенных выше главной диагонали"""
     rows, cols = arr.shape
-    k = sum(1 for i in range(rows) for j in range(i + 1, cols) if arr[i, j] > 0)
-    print(f"Количество положительных элементов массива, расположенных выше главной диагонали: {k}")
+    k = (sum(1 for i in range(rows)
+         for j in range(i + 1, cols)
+         if arr[i, j] > 0))
+    print(f"Количество по элементов: {k}")
 
 
 def task_four(arr):
@@ -109,7 +113,7 @@ def task_four(arr):
         return
     for i in range(rows):
         temp = arr[i, 0]
-        arr[i, 0] = arr[i, cols -1]
+        arr[i, 0] = arr[i, cols - 1]
         arr[i, cols - 1] = temp
     print("Первый и последний столбцы поменялись местами. Новый массив:")
     print(arr)
@@ -127,7 +131,6 @@ def functions(state):
     if state["array"] is None:
         print("\nПеред началом работы создайте массив")
         return
-    
     actions = {
         "а": task_one,
         "б": task_two,
@@ -140,7 +143,7 @@ def functions(state):
         print("\nВыполнение функций:")
         print("а) Напечатать индексы отрицательных элементов массива")
         print("б) Вывести на экран элементы массива, кратные 5, и их индексы")
-        print("в) Найти количество положительных элементов выше главной диагонали")
+        print("в) Найти положительных элементов выше главной диагонали")
         print("г) Поменять местами первый и последний столбец")
         print("д) Вычислить сумму положительных элементов в строках без нулей")
         print("н) Назад")
@@ -160,10 +163,10 @@ def main():
     """главное меню"""
     state = {"rows": 0, "cols": 0, "array": None}
     menu_actions = {
-    "1": lambda: input_dimensions(state),
-    "2": lambda: create_array_menu(state),
-    "3": lambda: view_array(state),
-    "4": lambda: functions(state),
+        "1": lambda: input_dimensions(state),
+        "2": lambda: create_array_menu(state),
+        "3": lambda: view_array(state),
+        "4": lambda: functions(state),
     }
 
     while True:
@@ -183,4 +186,6 @@ def main():
             action()
         else:
             print("Ошибка: выберите пункт от 1 до 5.")
+
+
 main()
